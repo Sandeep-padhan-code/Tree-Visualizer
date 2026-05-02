@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tree Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="workspace" aria-label="Tree visualizer">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Interactive data structures</p>
+          <h1>Tree Visualizer</h1>
+        </div>
+        <div class="top-actions">
+          <button id="downloadBtn" class="ghost-btn" type="button" title="Export canvas as PNG">Export PNG</button>
+          <button id="resetBtn" class="danger-btn" type="button">Reset</button>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="Controls">
+        <label>
+          Tree type
+          <select id="treeType">
+            <option value="bst">Binary Search Tree</option>
+            <option value="avl">AVL Tree</option>
+            <option value="minHeap">Min Heap</option>
+            <option value="maxHeap">Max Heap</option>
+          </select>
+        </label>
+
+        <label>
+          Values
+          <input id="valueInput" type="text" inputmode="numeric" placeholder="30,20,10" autocomplete="off">
+        </label>
+
+        <button id="insertBtn" class="primary-btn" type="button">Insert</button>
+        <button id="randomBtn" type="button">Random Values</button>
+
+        <label class="toggle-row">
+          <input id="beginnerMode" type="checkbox" checked>
+          Beginner Mode
+        </label>
+
+        <label>
+          Speed
+          <input id="speedControl" type="range" min="150" max="1600" step="50" value="650">
+        </label>
+      </section>
+
+      <section class="main-grid">
+        <div class="canvas-shell">
+          <canvas id="treeCanvas" width="1120" height="640" aria-label="Tree drawing area"></canvas>
+          <div class="legend" aria-label="Highlight legend">
+            <span><i class="legend-dot current"></i>Current</span>
+            <span><i class="legend-dot unbalanced"></i>Unbalanced</span>
+            <span><i class="legend-dot balanced"></i>Balanced</span>
+          </div>
+        </div>
+
+        <aside class="side-panel" aria-label="Step by step explanation">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Learning mode</p>
+              <h2>Step-by-step</h2>
+            </div>
+            <button id="autoBtn" class="ghost-btn" type="button">Auto Play</button>
+          </div>
+
+          <div id="stepText" class="step-text">
+            Choose a tree type, enter values, and press Insert.
+          </div>
+
+          <div class="step-actions">
+            <button id="prevStepBtn" type="button">Previous</button>
+            <button id="nextStepBtn" class="primary-btn" type="button">Next Step</button>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Progress</span>
+              <span id="stepCounter">0 / 0</span>
+            </div>
+            <div class="progress-track">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="traversals">
+            <h3>Traversals</h3>
+            <div class="traversal-buttons">
+              <button data-traversal="inorder" type="button">Inorder</button>
+              <button data-traversal="preorder" type="button">Preorder</button>
+              <button data-traversal="postorder" type="button">Postorder</button>
+            </div>
+            <p id="traversalOutput" class="traversal-output">Traversal output appears here.</p>
+          </div>
+        </aside>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
